@@ -1,32 +1,32 @@
-# Moustafa Nasr
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg"><img src="assets/banner-light.svg" alt="Moustafa Nasr. Systems engineer, firmware to low-latency C++. Electrical and Computer Engineering and Computer Science, Rutgers University, May 2027." width="100%"></picture>
 
-Systems engineer, firmware to low-latency C++. I publish the measurements and tests behind the numbers.
+I work from microcontroller firmware up to low-latency C++, and I keep the evidence next to the code. Four pieces of it:
 
-I'm a senior in the Rutgers Honors College finishing a dual B.S. in Electrical & Computer Engineering and Computer Science (May 2027). I build systems software at different layers of the stack, and I care most about being able to show that it works: a benchmark with its conditions, a second implementation to test against, and the results that did not go my way.
+<p>
+<a href="https://github.com/div0rce/quant-systems-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/storage-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/storage-light.svg"><img src="assets/storage-light.svg" alt="Dot plot from quant-systems-lab: median nanoseconds per command for four order-book storage layouts on five workloads. The contiguous layout is fastest on four of five, from 31.4 to 71.2 ns. The pooled allocator is slowest on all five." width="400" align="top"></picture></a>
+<a href="https://github.com/div0rce/quiver"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quiver-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/quiver-light.svg"><img src="assets/quiver-light.svg" alt="Range chart from quiver: speedup over compiler-autovectorized code on Apple M2. Bit-unpack 6.9 to 11.0x, select 5.0 to 7.4x, float sum and min 4.0 to 7.9x, narrow compare 1.1 to 2.9x, filter 1.6 to 1.8x, checked arithmetic 1.4 to 1.7x. One group is marked as a tie or a compiler win." width="400" align="top"></picture></a>
+</p>
 
-## Projects
+<p>
+<a href="https://github.com/div0rce/esp32-firmware-platform"><img src="assets/esp32-scope.png" alt="Oscilloscope screen capture: periodic pulses on two channels at 50 ms per division, from the ESP32 firmware's trace pins." width="400" align="top"></a>
+<a href="https://github.com/div0rce/afterclass"><img src="assets/afterclass-quad.png" alt="Screenshot of Quad, a shared pixel canvas with a color palette and a cooldown timer." width="400" align="top"></a>
+</p>
 
-| Project | What it is | Evidence |
-|---|---|---|
-| [Quant Systems Lab](https://github.com/div0rce/quant-systems-lab) | Deterministic C++20 exchange simulator: matching engine, binary TCP gateway, UDP market-data feed, and a log whose replay rebuilds byte-identical state. | 90.6 ns per order-book operation (in-process benchmark, Apple M2, GCC 16). Checked on every pull request against an independent OCaml engine across 64 seeds. |
-| [Quiver](https://github.com/div0rce/quiver) | Dependency-free C++23 SIMD kernels for columnar analytics, with runtime dispatch across scalar, AVX2, AVX-512 and NEON. | 5.0 to 7.4x on bitmap selection over compiler-autovectorized code (Apple M2, NEON). Results with 5% or more variation are thrown out. |
-| [ESP32 Firmware Platform](https://github.com/div0rce/esp32-firmware-platform) | ESP-IDF firmware for an ESP32-S3 sensor node with two execution backends, FreeRTOS tasks or a cooperative loop, that share portable C modules on top of a HAL generated from a YAML schema. | 53 host unit tests run without a board, using a fake HAL. An 11-path fault-injection matrix maps each fault to its evidence. |
-| [Sentinel](https://github.com/div0rce/sentinel) | Document question answering and field extraction (FastAPI, Postgres + pgvector) that cites a retrieved passage or refuses, with an append-only audit log. | Backend tests run in CI against a live Postgres + pgvector container. Synthetic data only. |
-| [Afterclass](https://github.com/div0rce/afterclass) | Multi-tenant campus games platform: Next.js client, Fastify REST and WebSocket API, Postgres event store, Redis. | About 1,400 test cases, including browser tests against the production Docker images. |
-| [Cherry](https://github.com/div0rce/cherry) | Card-recommendation engine and points ledger in Next.js, TypeScript and Postgres. | 106 guardrail checks run on every pull request. |
+<sub>Top: benchmark data committed in quant-systems-lab and quiver, redrawn. Bottom: a Rigol capture of the ESP32 firmware on a XIAO ESP32S3, and Quad from Afterclass on a local stack. Conditions and limits are in each README.</sub>
 
-## How I work
+### Repos
 
-- **Numbers come with their conditions.** Machine, compiler, baseline, and what the benchmark leaves out.
-- **I test against something independent.** A second engine in another language, a fake HAL, a differential fuzzer.
-- **Negative results stay in the repo.** Where hand-written SIMD lost to the compiler, Quiver uses the compiler's code and says so.
-- **Limits are stated up front.** These are personal projects, and each README says what it does not do.
+- **[quant-systems-lab](https://github.com/div0rce/quant-systems-lab)**, C++20 and OCaml. Matching engine, binary TCP gateway and UDP feed whose log replays to byte-identical state. An independent OCaml engine has to agree with it on 64 seeded command streams in CI.
+- **[quiver](https://github.com/div0rce/quiver)**, C++23. Columnar analytics kernels for AVX2, AVX-512 and NEON with run-time CPU dispatch and no dependencies. Benchmarked against the compiler's own autovectorizer, with the losses published. AVX-512 is tested under emulation, never timed.
+- **[esp32-firmware-platform](https://github.com/div0rce/esp32-firmware-platform)**, C, ESP-IDF, FreeRTOS, Rust. ESP32-S3 sensor-node firmware with two backends on shared portable C modules. All hardware sits behind an 11-function HAL generated from YAML, so 53 unit tests run on the host against a fake.
+- **[afterclass](https://github.com/div0rce/afterclass)**, TypeScript. Multi-tenant campus games: Next.js client, REST and WebSocket API, Redis fan-out, and an event-sourced store behind about 1,400 test cases.
+- **[sentinel](https://github.com/div0rce/sentinel)**, Python. Document Q&A and field extraction that cites a retrieved passage or refuses, over an append-only audit log. Synthetic data only, and no accuracy number yet.
+- **[cherry](https://github.com/div0rce/cherry)**, TypeScript. Card-recommendation engine and points ledger, kept deterministic across 900+ commits by 106 guardrail checks on every pull request.
 
-## Looking for
+### Now
 
-New-grad roles starting June 2027 in embedded software, systems, low-latency C++, or AI infrastructure. Based in New Jersey.
+- Shipping [Afterclass](https://github.com/div0rce/afterclass), the most recently active repo here.
+- Building [UCompute](https://ucompute.org), an open-source, local-first AI inference project. Pre-release.
+- Graduating from Rutgers in May 2027 and looking for a new-grad role from June 2027: embedded, systems, low-latency C++ or AI infrastructure.
 
-## Contact
-
-- LinkedIn: [linkedin.com/in/mn801](https://www.linkedin.com/in/mn801)
-- Site: [div0rce.github.io](https://div0rce.github.io)
+The longer version, with the flame graph, the fault matrix and what each project does not do, is at **[div0rce.github.io](https://div0rce.github.io)**. I'm also on [LinkedIn](https://www.linkedin.com/in/mn801).
