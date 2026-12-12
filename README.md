@@ -27,6 +27,6 @@ I work from microcontroller firmware up to low-latency C++, and I keep the evide
 
 - Shipping [Afterclass](https://github.com/div0rce/afterclass), the most recently active repo here.
 - Building [UCompute](https://ucompute.org), an open-source, local-first AI inference project. Pre-release.
-- Graduating from Rutgers in May 2027 and looking for a new-grad role from June 2027: embedded, systems, low-latency C++ or AI infrastructure.
+- Graduating from Rutgers in May 2027 and looking for a new-grad role from May 2027: embedded, systems, low-latency C++ or AI infrastructure.
 
 The longer version, with the flame graph, the fault matrix and what each project does not do, is at **[div0rce.github.io](https://div0rce.github.io)**. I'm also on [LinkedIn](https://www.linkedin.com/in/mn801).
